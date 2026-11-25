@@ -1,241 +1,289 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trade WBTC — Spot, Collateral, Perps & Liquidity Pools</title>
-<meta name="description" content="Trade WBTC across spot pairs, lending markets, perps and liquidity pools. Compare venues, manage collateral ratios and liquidation risk, and size a position with real depth in mind.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade WBTC — market and limit orders on Ethereum DEXs</title>
+<meta name="description" content="Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f6f8">
 <link rel="canonical" href="https://trade-wbtc.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Trade WBTC">
-<meta property="og:url" content="https://trade-wbtc.github.io/">
-<meta property="og:image" content="https://trade-wbtc.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trade WBTC">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://trade-wbtc.github.io/#website", "url": "https://trade-wbtc.github.io/", "name": "Trade WBTC — Spot, Collateral, Perps & Liquidity Pools"}, {"@type": "WebPage", "@id": "https://trade-wbtc.github.io/#webpage", "url": "https://trade-wbtc.github.io/", "name": "Trade WBTC — Spot, Collateral, Perps & Liquidity Pools", "isPartOf": {"@id": "https://trade-wbtc.github.io/#website"}, "description": "Trade WBTC across spot pairs, lending markets, perps and liquidity pools. Compare venues, manage collateral ratios and liquidation risk, and size a position with real depth in mind.", "datePublished": "2026-11-07", "dateModified": "2026-11-07"}, {"@type": "SoftwareApplication", "name": "Trade WBTC", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trade-wbtc.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wrapping"}, {"@type": "ListItem", "position": 3, "name": "Trade WBTC"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it mean to trade WBTC instead of just swapping it once?", "acceptedAnswer": {"@type": "Answer", "text": "It means running WBTC as an ongoing position — in a spot pair, as loan collateral, as perp margin, or inside a liquidity pool — rather than buying it and leaving it untouched. Each venue changes what you are exposed to beyond plain price risk."}}, {"@type": "Question", "name": "Can I use WBTC as collateral to borrow against?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Money markets such as Aave accept WBTC as collateral, letting you borrow a stablecoin or another asset while keeping your BTC-denominated exposure open. The tradeoff is a health factor that can trigger liquidation if BTC's price drops sharply."}}, {"@type": "Question", "name": "Is trading WBTC on a DEX different from trading it on a centralized exchange?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A DEX pool is self-custodial and its price depends on pool depth, while a centralized order book can offer tighter spreads for large size but requires giving up custody of the asset while the order sits open."}}, {"@type": "Question", "name": "What is the main risk of a leveraged WBTC perp?", "acceptedAnswer": {"@type": "Answer", "text": "Leverage compresses the distance between your entry price and your liquidation price, so a move that would be routine for a spot holder can force a leveraged position to close. Funding rate is an additional running cost on top of that risk."}}, {"@type": "Question", "name": "Why would I supply WBTC to a liquidity pool instead of holding it?", "acceptedAnswer": {"@type": "Answer", "text": "A liquidity position earns trading fees on every swap routed through the pool, which can outperform simply holding WBTC when volume is high. It underperforms when the paired asset's price diverges sharply, due to impermanent loss."}}, {"@type": "Question", "name": "How do I judge whether a WBTC pool has enough depth for my trade?", "acceptedAnswer": {"@type": "Answer", "text": "Check the pool's total value locked and recent volume before routing size through it — a small test trade can look fine on a thin pool and still produce heavy slippage once your full size follows."}}, {"@type": "Question", "name": "Does trading WBTC carry more risk than holding BTC on a centralized exchange?", "acceptedAnswer": {"@type": "Answer", "text": "It carries a different risk, not simply more: WBTC adds custodian trust in exchange for composability across collateral, liquidity and perps venues that a plain exchange balance never reaches at all."}}]}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Trade WBTC"><meta property="og:title" content="Trade WBTC — market and limit orders on Ethereum DEXs"><meta property="og:description" content="Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH."><meta property="og:url" content="https://trade-wbtc.github.io/"><meta property="og:image" content="https://trade-wbtc.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trade WBTC — market and limit orders on Ethereum DEXs"><meta name="twitter:description" content="Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH."><meta name="twitter:image" content="https://trade-wbtc.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://trade-wbtc.github.io/#organization","name":"Trade WBTC","url":"https://trade-wbtc.github.io/","description":"Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH.","logo":{"@type":"ImageObject","@id":"https://trade-wbtc.github.io/#logo","url":"https://trade-wbtc.github.io/icon.svg","caption":"Trade WBTC"}},{"@type":"WebSite","@id":"https://trade-wbtc.github.io/#website","url":"https://trade-wbtc.github.io/","publisher":{"@id":"https://trade-wbtc.github.io/#organization"},"name":"Trade WBTC"},{"@type":"WebPage","@id":"https://trade-wbtc.github.io/#webpage","url":"https://trade-wbtc.github.io/","publisher":{"@id":"https://trade-wbtc.github.io/#organization"},"name":"Trade WBTC — market and limit orders on Ethereum DEXs","isPartOf":{"@id":"https://trade-wbtc.github.io/#website"},"mainEntity":{"@id":"https://trade-wbtc.github.io/#app"},"breadcrumb":{"@id":"https://trade-wbtc.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://trade-wbtc.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trade-wbtc.github.io/"},{"@type":"ListItem","position":2,"name":"Trade WBTC","item":"https://trade-wbtc.github.io/"}]},{"@type":"WebApplication","@id":"https://trade-wbtc.github.io/#app","url":"https://trade-wbtc.github.io/","publisher":{"@id":"https://trade-wbtc.github.io/#organization"},"name":"Trade WBTC","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH.","isPartOf":{"@id":"https://trade-wbtc.github.io/#website"}},{"@type":"FAQPage","@id":"https://trade-wbtc.github.io/#faq","isPartOf":{"@id":"https://trade-wbtc.github.io/#webpage"},"about":{"@id":"https://trade-wbtc.github.io/#app"},"name":"Trade WBTC FAQ","mainEntity":[{"@type":"Question","name":"What is the difference between a market order and a limit order when I trade WBTC?","acceptedAnswer":{"@type":"Answer","text":"A market order executes immediately at the quoted route and reverts if the price moves beyond your slippage tolerance. A limit order is signed with a target price and fills only if that price is reached before it expires."}},{"@type":"Question","name":"Do limit orders for WBTC cost gas?","acceptedAnswer":{"@type":"Answer","text":"Many limit order protocols use a gasless signature, so placing the order costs no gas. The fill is still settled on-chain, and its gas is covered according to the protocol\u0027s rules, which the order details show."}},{"@type":"Question","name":"What slippage tolerance should I set?","acceptedAnswer":{"@type":"Answer","text":"It is a trade-off: a tight tolerance protects the price but can make the transaction revert, while a loose one fills more often at a worse price. Check the minimum received line in the quote before signing."}},{"@type":"Question","name":"Why is the price impact high on a large WBTC order?","acceptedAnswer":{"@type":"Answer","text":"Price impact reflects how much your order moves the pool relative to its depth. Larger orders move it more, so splitting them into smaller parts can lower the impact of each one."}},{"@type":"Question","name":"Should I trade WBTC/USDC or WBTC/ETH?","acceptedAnswer":{"@type":"Answer","text":"WBTC/USDC prices WBTC in a dollar stablecoin, while WBTC/ETH prices it against ETH. Which fits depends on what you hold and what you want to end up with, and the quote shows the output for each."}},{"@type":"Question","name":"Do I need to approve WBTC before trading?","acceptedAnswer":{"@type":"Answer","text":"Yes. WBTC is an ERC-20 token, so the router or order protocol needs an allowance to move it, set in a one-time approval transaction. Gas for it is paid in ETH."}}]}]}
+</script>
 <style>
-:root{--bg:#F8FAFC;--surface:#FFFFFF;--text:#0D1621;--muted:#51606F;--accent:#B45309;--accent-ink:#FFFFFF;--radius:18px;--display:"Outfit";--body:"Inter"}
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#f5f6f8;--card:#fff;--ink:#121826;--muted:#737b88;--faint:#aeb4bf;
+ --line:#e9ecf1;--line-2:#dee2ea;--panel:#f7f8fa;--panel-2:#eceff3;
+ --accent:#1f2a44;--accent-hover:#2c3a5c;--accent-ink:#a9530f;--accent-soft:#fcecdc;--accent-on:#f7a55a;--promo:#fdf2e6;--text-2:#4b5563;
+ --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:var(--accent-ink)}
-a{color:inherit;text-underline-offset:.25em}
-a:hover{color:var(--accent)}
-button,input,select,textarea{font:inherit}
-input,select{color:var(--text);accent-color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-img,svg{max-width:100%;vertical-align:middle}
-svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.c65a186{width:min(1200px,calc(100% - 4rem));margin-inline:auto}
-.c04835f{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
-.cb0464f{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font:650 1.3rem/1.2 var(--display);letter-spacing:-.04em}
-.ca001fd{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--accent-ink);border-radius:calc(var(--radius)*.5)}
-.ca001fd svg{width:23px;height:23px}
-.cde5fa7{display:flex;align-items:center;gap:1.8rem;font-size:.875rem;font-weight:550}
-.cde5fa7 a{text-decoration:none}
-.cde5fa7 .cc9e0dc{padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
-.c59452d{padding-block:1.5rem;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
-.c7d33c6{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0;padding:0;list-style:none}
-.c7d33c6 a{text-decoration:none}
-.c7d33c6 [aria-current="page"]{color:var(--text)}
-.c3b5d91{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding-block:2rem 3.5rem}
-.c9ade87{min-width:0}
-.ce04dd8{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.25rem;color:var(--muted);font-size:.875rem}
-.ce04dd8::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
-h1{margin:0;font:550 clamp(2.65rem,5vw,4.75rem)/1.06 var(--display);letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
-h1 em{color:var(--accent);font-style:normal}
-.c91274c{max-width:36rem;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.1rem;line-height:1.8}
-.cfee5eb{display:inline-flex;justify-content:center;align-items:center;gap:1.4rem;min-height:54px;padding:.9rem 1.4rem;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 86%,var(--text)));color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent);border-radius:var(--radius);font-weight:650;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .2s,box-shadow .2s}
-.cfee5eb svg{width:20px;height:20px;flex:none}
-.cfee5eb:hover{color:var(--accent-ink);transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 28%,transparent)}
-.c5b540f{display:flex;align-items:center;gap:.5rem;margin:1.2rem 0 0;color:var(--muted);font-size:.8rem}
-.c5b540f svg{width:16px;height:16px;color:var(--accent)}
-.c21f2dd{position:relative;min-width:0;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:calc(var(--radius) + 12px);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,var(--bg)),color-mix(in srgb,var(--surface) 70%,var(--bg)));box-shadow:0 28px 64px -28px color-mix(in srgb,var(--text) 24%,transparent)}
-.c6a41b0{padding:clamp(1.25rem,3vw,2rem);background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius)}
-.c9bd8cd{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.7rem}
-.c9bd8cd h2{margin:0;font:600 1.2rem/1.3 var(--display);letter-spacing:-.025em}
-.c79a41e{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.72rem;white-space:nowrap}
-.c79a41e::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.cf56226{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:.7rem;margin-bottom:1.7rem}
-.c26ad43{min-width:0;padding:.9rem 1rem;background:color-mix(in srgb,var(--bg) 70%,var(--surface));border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:calc(var(--radius)*.7)}
-.c42eb38{display:block;margin-bottom:.65rem;color:var(--muted);font-size:.75rem}
-.c5f8fca{display:flex;align-items:center;gap:.5rem;min-height:32px;font:600 .95rem/1.3 var(--display);overflow-wrap:anywhere}
-.c5f8fca img,.c5f8fca svg{width:auto;height:32px;max-width:100%;object-fit:contain}
-.c23e471{display:grid;place-items:center;width:36px;height:36px;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:50%;color:var(--accent)}
-.c23e471 svg{width:18px;height:18px}
-.cad4ee0{display:block;margin-bottom:.55rem;font-size:.8rem;font-weight:550}
-.c2b5b8c{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid color-mix(in srgb,var(--text) 19%,transparent);border-radius:calc(var(--radius)*.7);background:var(--bg);transition:border-color .2s}
-.c2b5b8c:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
-.c2b5b8c input{width:100%;min-width:0;padding:0;border:0;border-radius:0;background:var(--bg);font:550 1.9rem/1.5 var(--display);font-variant-numeric:tabular-nums}
-.c2b5b8c input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.c2b5b8c span{color:var(--muted);font-size:.8rem}
-.cc66f03{margin:.5rem 0 1.2rem;color:var(--muted);font-size:.73rem}
-.c4b0062{margin:-.65rem 0 1rem;color:var(--text);font-size:.8rem}
-.c60124e{padding:1.2rem;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:calc(var(--radius)*.7);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface))}
-.c5fe6c5{display:block;color:var(--muted);font-size:.8rem}
-.cc51a29{display:block;margin:.35rem 0 1.2rem;font:600 clamp(1.65rem,3vw,2.25rem)/1.25 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.cc51a29 small{color:var(--muted);font:400 .8rem/1.5 var(--body);letter-spacing:0}
-.c22b7d9{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.cf38dc4{display:block;color:var(--muted);font-size:.72rem}
-.cf67cae{display:block;margin-top:.2rem;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
-.c6a41b0 .cfee5eb{width:100%;margin-top:1.3rem;justify-content:space-between}
-.c0dd87b{margin-top:1rem;color:var(--muted);font-size:.73rem}
-.c0dd87b summary{cursor:pointer;width:fit-content;text-underline-offset:.2em}
-.c0dd87b summary:hover{color:var(--text)}
-.c0dd87b p{margin:.7rem 0 0}
-.c612ccc{margin:0;font:550 1.75rem/1.2 var(--display);letter-spacing:-.035em}
-.cc478f6{padding:2rem 2.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
-.cc478f6 .c612ccc{margin-bottom:1.5rem}
-.cd6f981{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-.c064912{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
-.c064912 caption{text-align:left;margin-bottom:1rem;color:var(--muted)}
-.c064912 th,.c064912 td{padding:1rem 1.1rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent);vertical-align:top;overflow-wrap:anywhere}
-.c064912 th{color:var(--muted);font-weight:500}
-.c064912 thead{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
-.c064912 thead th{color:var(--text);font-weight:600}
-.c064912 tbody tr:last-child>*{border-bottom:0}
-.c064912 tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
-.ca1e4b1{max-width:820px;margin:4.5rem auto}
-.ccd1ada{margin:0 0 3.5rem;scroll-margin-top:2rem}
-.c2b2a26{margin:0 0 1.25rem;font:550 clamp(1.65rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.035em;text-wrap:balance}
-.c0aff13{color:var(--muted);font-size:1.025rem;line-height:1.9;overflow-wrap:anywhere}
-.c0aff13 p{margin:0 0 1.25rem}
-.c0aff13 h3{margin:1.75rem 0 .75rem;color:var(--text);font:600 1.25rem/1.35 var(--display);letter-spacing:-.02em}
-.c0aff13 strong{color:var(--text);font-weight:600}
-.c0aff13 a,.c11dd13 a,.c6f01ec a{color:var(--accent);text-decoration-thickness:1px}
-.c0aff13 ul,.c0aff13 ol,.c11dd13 ul,.c11dd13 ol{padding-left:1.4rem}
-.c0aff13 li+li{margin-top:.55rem}
-.c0aff13 li::marker{color:var(--accent)}
-.c0aff13 blockquote{margin:1.5rem 0;padding:1rem 1.5rem;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;color:var(--text)}
-.c0aff13 img{height:auto;border-radius:var(--radius)}
-.c0aff13 table{width:100%;border-collapse:collapse}
-.c0aff13 td,.c0aff13 th{padding:.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent);text-align:left}
-.ca0134e{margin:.8rem 0;padding:0 1.4rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:var(--radius);background:var(--surface)}
-.c3dc73a{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:72px;padding:1.2rem 0;cursor:pointer;list-style:none;font:550 1.05rem/1.5 var(--display)}
-.c3dc73a::-webkit-details-marker{display:none}
-.c3dc73a::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);font:400 1.25rem/1 var(--body)}
-.ca0134e[open]{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
-.ca0134e[open]>.c3dc73a::after{content:"−"}
-.c11dd13{padding:0 2.8rem 1.3rem 0;color:var(--muted);line-height:1.85;overflow-wrap:anywhere}
-.c11dd13 p{margin:.25rem 0 .75rem}
-.cfb174a{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:2.5rem 0;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
-.cbc2918{margin:0;padding:0;list-style:none}
-.c6f01ec{padding:.7rem 0;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent);color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
-.c6f01ec:first-child{padding-top:0}
-.c6f01ec:last-child{border-bottom:0}
-.c8751e6{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-block:1.75rem 2.5rem;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);color:var(--muted);font-size:.8rem}
-.c725595{color:var(--text);font:600 1rem/1.3 var(--display);letter-spacing:-.025em}
-.c16cbf2{margin:0}
-@media(min-width:1100px){.c21f2dd{transform:rotate(1deg)}.c6a41b0{transform:rotate(-1deg)}}
-@media(max-width:850px){.c3b5d91{grid-template-columns:1fr;gap:2.5rem;padding-block:1.5rem 3.5rem}.c9ade87{max-width:650px}.c21f2dd{width:100%;max-width:580px;justify-self:center}.ca1e4b1{margin-block:3.5rem}.cde5fa7{gap:1rem}h1{max-width:14ch}}
-@media(max-width:540px){.c65a186{width:calc(100% - 2rem)}.c04835f{min-height:76px;gap:1rem}.cde5fa7>a:not(.cc9e0dc){display:none}.cde5fa7 .cc9e0dc{padding:.5rem .8rem}.c59452d{padding-block:1.1rem}.c3b5d91{padding-top:1rem}.c9ade87>.cfee5eb{width:100%;justify-content:space-between}.c91274c{font-size:1rem}.c21f2dd{padding:7px;border-radius:calc(var(--radius) + 7px)}.c6a41b0{padding:1.1rem}.cf56226{gap:.4rem;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.c23e471{width:30px;height:30px}.c26ad43{padding:.8rem}.cc478f6{padding:1.4rem 1rem}.c064912 th,.c064912 td{padding:.85rem .65rem}.ca0134e{padding-inline:1rem}.c11dd13{padding-right:0}.cfb174a{grid-template-columns:1fr;gap:1.4rem}.c8751e6{align-items:flex-start;flex-direction:column;gap:.65rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.cfee5eb:hover{transform:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
 </style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-<div class="c65a186">
-<nav class="c04835f" aria-label="Main navigation">
-<a class="cb0464f" href="#hero"><span class="ca001fd" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>Compare</a>
-<div class="cde5fa7"><a href="#facts">Key facts</a><a href="#guide">Guide</a><a href="#sources">Sources</a><a class="cc9e0dc" href="dashboard/">Wrap ↗</a></div>
-</nav>
-<div class="c59452d"><nav class="c7d33c6" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Wrapping</span> <span>/</span> <span>Trade WBTC</span></nav></div>
-<section class="c3b5d91" id="hero" aria-labelledby="hero-title">
-<div class="c9ade87">
-<p class="ce04dd8">Wrap & unwrap</p>
-<h1 id="hero-title">Trade <em>WBTC</em>.</h1>
-<p class="c91274c">To trade WBTC is to run it as a working position rather than a single swap: a spot pair you size for depth, collateral you post against a loan, margin behind a leveraged perp, or liquidity you supply to a pool for fees. Each venue prices and settles WBTC differently, and the way you trade WBTC changes what you are actually exposed to — simple price risk on a spot pair, liquidation risk once you borrow against it, or funding-rate risk on a perp. This page covers the venues, the depth and collateral mechanics, and how to manage a position once it is open.</p>
-<a class="cfee5eb" href="dashboard/">Wrap <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<p class="c5b540f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Explore fees and timing below</p>
-</div>
-<aside class="c21f2dd" aria-labelledby="estimator-title">
-<div class="c6a41b0">
-<div class="c9bd8cd"><h2 id="estimator-title">Wrap estimator</h2><span class="c79a41e">Auto-updating</span></div>
-<div class="cf56226">
-<div class="c26ad43"><span class="c42eb38">From</span><div class="c5f8fca"><img src="assets/tokens/btc.svg" alt="Bitcoin" width="28" height="28"></div></div>
-<span class="c23e471" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-<div class="c26ad43"><span class="c42eb38">To</span><div class="c5f8fca"></div></div>
-</div>
-<label class="cad4ee0" for="amount">Amount</label>
-<div class="c2b5b8c"><input id="amount" type="number" inputmode="decimal" min="1" max="1000000000" step="0.01" value="1000" aria-describedby="amount-hint amount-error"><span>units</span></div>
-<p class="cc66f03" id="amount-hint">Enter 1–1,000,000,000 units, up to 2 decimal places.</p>
-<p class="c4b0062" id="amount-error" hidden></p>
-<div class="c60124e" role="status" aria-live="polite" aria-atomic="true">
-<span class="c5fe6c5">Estimated amount received</span>
-<output class="cc51a29" id="received" for="amount">—</output>
-<div class="c22b7d9">
-<div><span class="cf38dc4">Estimated fee</span><output class="cf67cae" id="fee" for="amount">—</output></div>
-<div><span class="cf38dc4">Estimated time</span><output class="cf67cae" id="time" for="amount">—</output></div>
-</div>
-</div>
-<a class="cfee5eb" href="dashboard/">Wrap <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-<details class="c0dd87b"><summary>How the estimate is calculated</summary><p>Fee = 0.5 units + 0.35% of the amount, rounded to 2 decimals. Amount received = amount − fee. Time = 2 minutes + 1 minute per 10,000 units, rounded up.</p></details>
-<noscript><p class="cc66f03">Enable JavaScript to calculate fees and timing.</p></noscript>
-</div>
-</aside>
-</section>
-<section class="cc478f6" id="facts" aria-labelledby="facts-title"><h2 class="c612ccc" id="facts-title">Key facts</h2><div class="cd6f981" role="region" aria-label="Key facts table" tabindex="0"><table class="c064912"><tbody><tr><th scope="row">Asset</th><td>WBTC — ERC-20 token representing custodied BTC</td></tr>
-<tr><th scope="row">Custody model</th><td>Merchant-minted, BitGo-operated reserve</td></tr>
-<tr><th scope="row">Spot venues</th><td>DEX pools and centralized exchange order books</td></tr>
-<tr><th scope="row">Collateral use</th><td>Accepted on Aave and other money markets</td></tr>
-<tr><th scope="row">Liquidity pools</th><td>WBTC/ETH and WBTC/USDC on Uniswap</td></tr>
-<tr><th scope="row">Price reference</th><td>Tracks BTC spot; watch the DEX pool peg separately</td></tr></tbody></table></div></section>
-<main class="ca1e4b1" id="guide"><section class="ccd1ada"><h2 class="c2b2a26">What It Means to Trade WBTC</h2><div class="c0aff13"><strong>To trade WBTC is to hold and manage it as an active position across spot pairs, lending markets, perps and liquidity pools, not to swap it once and forget it.</strong> Because WBTC is an ordinary token on Ethereum and other EVM chains, it slots into every DeFi primitive that takes a token: it sits in an automated-market-maker pool, it backs a loan on a money market, it margins a leveraged perp, and it trades on both decentralized and centralized order books. The price you get and the risk you carry depend entirely on which of those venues you use, which is why a trader treats WBTC differently from a buyer who just wants bitcoin exposure in a wallet.<h3>Spot, leverage, collateral — pick the exposure you want</h3>A spot position is the simplest way to trade WBTC: you own the token and your only risk is price. Posting it as collateral adds a second variable — your loan's health factor — while opening a perp adds a third — funding and liquidation price on margin you did not fully deposit. None of these are better or worse in the abstract; they just carry different failure modes, and worth knowing before you pick a venue.<h3>Why depth matters more here than for a single swap</h3>A one-off swap only cares about slippage on one trade. A position you plan to adjust, add to, or unwind under pressure needs a venue with enough standing liquidity that your own size does not move the price against you on the way out.</div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">Where You Can Trade WBTC: Spot Pairs and Depth</h2><div class="c0aff13">WBTC spot liquidity lives in two places: automated-market-maker pools on decentralized exchanges and order books on centralized exchanges. On a DEX, WBTC/ETH and WBTC/USDC pools on <a href="https://docs.uniswap.org/" rel="nofollow noopener" target="_blank">Uniswap</a> carry most of the on-chain depth, and you can check live reserves and volume for any pool before routing size through it. Centralized venues often show tighter spreads for very large clips, but you give up self-custody while the order sits there. The table below sets out where each venue type fits.<table><thead><tr><th>Venue type</th><th>Primary use</th><th>Key consideration</th></tr></thead><tbody><tr><td>DEX spot pool</td><td>Swaps, entries and exits</td><td>Slippage scales with trade size vs pool depth</td></tr><tr><td>CEX order book</td><td>Large clips, tight spreads</td><td>Custodial — asset leaves your wallet</td></tr><tr><td>Lending market</td><td>Collateral, borrowing against WBTC</td><td>Health factor and liquidation threshold</td></tr><tr><td>Perps venue</td><td>Leveraged long/short exposure</td><td>Funding rate and margin maintenance</td></tr></tbody></table><h3>Reading a pool before you size a trade</h3>Before committing real size to a WBTC pool, check total value locked and recent volume, which you can cross-reference on <a href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a>. A pool with thin reserves will quote a fine price for a small test trade and a much worse one once your full order routes through it.<h3>Splitting size across venues</h3>Large positions are often better split across a DEX pool and a centralized order book rather than forced through either one alone, since each venue's depth is finite and price impact compounds non-linearly as a single fill grows.</div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">How to Trade WBTC Using Lending Markets as Collateral</h2><div class="c0aff13">Posting WBTC as collateral lets you trade WBTC without selling it: you deposit the token into a money market, borrow a stablecoin or another asset against it, and keep your BTC-denominated exposure while putting the borrowed capital to work elsewhere. <a href="https://docs.aave.com/" rel="nofollow noopener" target="_blank">Aave's documentation</a> lays out how collateral factors and liquidation thresholds are set per asset, and WBTC typically carries a lower loan-to-value than a stablecoin because its price can move sharply.<h3>Health factor is the number to watch</h3>Every lending position reduces to one number: how far your collateral value is from the liquidation threshold. A WBTC-backed loan's health factor moves with BTC's price, so a drawdown that would be a non-event for a spot holder can trigger a forced liquidation for a borrower who sized the loan too close to the limit.<h3>Borrowing against WBTC vs selling it</h3>Selling WBTC realizes a taxable event in most jurisdictions and closes your position outright. Borrowing against it keeps the position open and only costs the market's variable interest rate, which is usually the better trade when you expect to want the BTC exposure back later.</div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">Trade WBTC with Leverage: Perps and Derivatives</h2><div class="c0aff13">Perpetual futures let you trade WBTC-denominated exposure on margin without ever holding the underlying token: you post collateral, open a long or short at a chosen leverage, and pay or receive a periodic funding rate depending on which side of the market is crowded. Leverage amplifies both the gain and the liquidation risk, and the liquidation price on a leveraged WBTC perp moves closer to spot as leverage increases, leaving a much thinner buffer against normal volatility than a spot or collateralized position carries.<h3>Funding rate is a running cost, not a one-off fee</h3>Funding is paid or received every few hours based on the gap between the perp price and the index price. A position held for weeks can accumulate meaningful funding cost even if the mark price barely moves, so check the current rate before assuming a leveraged trade is cheaper than it looks.</div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">Trade WBTC by Supplying Liquidity Pools</h2><div class="c0aff13">Instead of just swapping through a WBTC pool, you can supply liquidity to one and earn a share of its trading fees. Depositing WBTC and a paired asset into a pool on Uniswap turns your position into a market-making stake: you earn fees on every swap routed through the pool, but your two-sided holding is exposed to impermanent loss if the price ratio between WBTC and the paired asset moves materially while your liquidity sits there.<h3>When a pool position beats simply holding WBTC</h3>A liquidity position outperforms a plain holding when trading volume and fees stay high relative to price divergence between the pair. It underperforms when one side of the pair moves sharply, because the pool automatically sells the appreciating asset into the other — the mechanic behind impermanent loss.</div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">Managing Risk Once You Trade WBTC</h2><div class="c0aff13">Opening the position is the easy part; managing it while the market moves is where a WBTC trade is actually won or lost. The checklist below covers the routine a disciplined position needs, whether it sits in a lending market, a perp, or a liquidity pool.<ul><li>Track your collateral or margin ratio daily, not just when the market is calm.</li><li>Set an alert well above the liquidation threshold so you have time to add margin or repay.</li><li>Check the funding rate on any open perp before assuming it is still the cheap side of the trade.</li><li>Compare pool TVL and volume periodically — depth you relied on at entry can thin out over weeks.</li><li>Decide your exit size in advance so you are not calculating slippage under pressure.</li></ul></div></section>
-<section class="ccd1ada"><h2 class="c2b2a26">Trade WBTC vs Other Bitcoin Exposure</h2><div class="c0aff13">WBTC is not the only way to get BTC exposure inside a trading venue, and the differences matter once you are managing a position rather than a single purchase. A custodial exchange balance in BTC never touches DeFi and cannot be posted as collateral on a money market or supplied to a pool. Trading WBTC instead gives up nothing in BTC price exposure while adding every composable use a token has — collateral, liquidity provision, perps margin — at the cost of one additional layer of trust in the custodian that mints it. You can verify the token's supply and holder activity directly on <a href="https://etherscan.io/token/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599" rel="nofollow noopener" target="_blank">Etherscan</a>, and the <a href="https://wbtc.network/" rel="nofollow noopener" target="_blank">WBTC network site</a> documents the minting and burning process the custodian follows. For most active traders, that trade-off is the entire reason to hold WBTC instead of a plain exchange balance in the first place.</div></section><section class="ccd1ada cb78d9d" id="related"><h2 class="c2b2a26">Related tools</h2><div class="c0aff13"><ul><li><a href="https://swap-weth.github.io/">Swap WETH</a></li><li><a href="https://unwrap-weth.github.io/">Unwrap WETH guide</a></li><li><a href="https://wrapped-eth.github.io/">Wrapped ETH</a></li><li><a href="https://trade-weth.github.io/">Trade WETH explained</a></li><li><a href="https://wrap-btc.github.io/">Wrap BTC guide</a></li></ul></div></section><details class="ca0134e"><summary class="c3dc73a">What does it mean to trade WBTC instead of just swapping it once?</summary><div class="c11dd13">It means running WBTC as an ongoing position — in a spot pair, as loan collateral, as perp margin, or inside a liquidity pool — rather than buying it and leaving it untouched. Each venue changes what you are exposed to beyond plain price risk.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">Can I use WBTC as collateral to borrow against?</summary><div class="c11dd13">Yes. Money markets such as Aave accept WBTC as collateral, letting you borrow a stablecoin or another asset while keeping your BTC-denominated exposure open. The tradeoff is a health factor that can trigger liquidation if BTC's price drops sharply.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">Is trading WBTC on a DEX different from trading it on a centralized exchange?</summary><div class="c11dd13">Yes. A DEX pool is self-custodial and its price depends on pool depth, while a centralized order book can offer tighter spreads for large size but requires giving up custody of the asset while the order sits open.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">What is the main risk of a leveraged WBTC perp?</summary><div class="c11dd13">Leverage compresses the distance between your entry price and your liquidation price, so a move that would be routine for a spot holder can force a leveraged position to close. Funding rate is an additional running cost on top of that risk.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">Why would I supply WBTC to a liquidity pool instead of holding it?</summary><div class="c11dd13">A liquidity position earns trading fees on every swap routed through the pool, which can outperform simply holding WBTC when volume is high. It underperforms when the paired asset's price diverges sharply, due to impermanent loss.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">How do I judge whether a WBTC pool has enough depth for my trade?</summary><div class="c11dd13">Check the pool's total value locked and recent volume before routing size through it — a small test trade can look fine on a thin pool and still produce heavy slippage once your full size follows.</div></details>
-<details class="ca0134e"><summary class="c3dc73a">Does trading WBTC carry more risk than holding BTC on a centralized exchange?</summary><div class="c11dd13">It carries a different risk, not simply more: WBTC adds custodian trust in exchange for composability across collateral, liquidity and perps venues that a plain exchange balance never reaches at all.</div></details></main>
-<section class="cfb174a" id="sources" aria-labelledby="sources-title"><h2 class="c612ccc" id="sources-title">Sources</h2><div><ul class="cbc2918"><li><a class="c6f01ec" href="https://docs.aave.com/" rel="nofollow noopener" target="_blank">Aave documentation</a></li>
-<li><a class="c6f01ec" href="https://docs.uniswap.org/" rel="nofollow noopener" target="_blank">Uniswap documentation</a></li>
-<li><a class="c6f01ec" href="https://wbtc.network/" rel="nofollow noopener" target="_blank">WBTC network</a></li>
-<li><a class="c6f01ec" href="https://defillama.com/" rel="nofollow noopener" target="_blank">DefiLlama</a></li></ul></div></section>
-<footer class="c8751e6"><span class="c725595">Compare with clarity.</span><p class="c16cbf2">Updated Nov 07, 2026</p></footer>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Trade WBTC home"><img src="icon.svg" alt=""><span>Trade WBTC</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">What is WBTC</a>
+    <a href="#compare">Market vs limit</a>
+    <a href="#how">How to trade</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/net-ethereum.svg" alt=""><span>Ethereum</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Trade WBTC</h1>
+
+    <section class="card" aria-label="Trade WBTC">
+      <div class="tabs">
+        <button class="tab on" type="button">Market</button>
+        <button class="tab" type="button">Limit</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+
+      <div class="promo">
+        <div class="promo-txt">
+          <h2 class="promo-h">Trade WBTC with market or limit orders</h2>
+          <p class="promo-sub">Market and limit orders for WBTC/USDC and WBTC/ETH. You sign from your own wallet; gas is paid in ETH.</p>
+        </div>
+        <div class="promo-grid" aria-hidden="true">
+          <span class="pico"><img src="assets/coin-wbtc.svg" alt=""></span>
+          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
+          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
+          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
+        </div>
+      </div>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Trade WBTC</a></div>
+    </section>
+  </section>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about trading WBTC</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>What is WBTC</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Trading WBTC on Ethereum</h2>
+<p><strong>WBTC</strong> is an ERC-20 token on Ethereum that is designed to track Bitcoin one-for-one, which lets smart contracts and DEXs handle it like any other token. To trade WBTC you pick a pair, choose an order type and sign from your own wallet.</p>
+<h3>Common pairs</h3>
+<p>WBTC/USDC prices WBTC in a dollar stablecoin, so the result is easy to read in dollar terms. WBTC/ETH prices it against Ethereum's native asset, and the ETH side is usually handled as WETH inside the pool.</p>
+<h3>Two ways to place an order</h3>
+<p>A market order executes now at the quoted route. A limit order waits until the price you set is reached. Each has its own costs and trade-offs, covered below.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>Market vs limit</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Market orders vs limit orders</h2>
+<p>A market order settles on-chain right away at the current route. A limit order is signed once and fills only if the price you chose is reached, usually through an on-chain or off-chain order protocol.</p>
+<div class="tbl"><table><caption>Market order vs limit order for WBTC</caption><thead><tr><th scope="col"></th><th scope="col">Market order</th><th scope="col">Limit order</th></tr></thead><tbody><tr><th scope="row">Execution</th><td>immediately, at the quoted route</td><td>only when your price is reached</td></tr><tr><th scope="row">Price control</th><td>slippage tolerance sets the worst price you accept</td><td>you set the exact price</td></tr><tr><th scope="row">Fill</th><td>filled or reverted in one transaction</td><td>may fill partly, late or not at all</td></tr><tr><th scope="row">Expiry</th><td>none, the transaction settles or fails</td><td>expires at the time you set</td></tr><tr><th scope="row">Signing and gas</th><td>you send a transaction and pay gas in ETH</td><td>often a gasless signature; the filler pays gas</td></tr></tbody></table></div>
+<h3>Choosing between them</h3>
+<p>Market orders suit trades where getting filled matters more than the exact price. Limit orders suit trades where the price matters and waiting is acceptable. An unfilled limit order simply expires and nothing is spent.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to trade</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to trade WBTC</h2>
+<h3>Reading the quote</h3>
+<p>The quote shows the expected output, the price impact, the route and the estimated gas. The minimum received line is the figure that matters most: it is the output below which the market order will revert.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your wallet and choose a pair such as WBTC/USDC or WBTC/ETH, then pick market or limit.</li>
+<li>Enter the amount. For a limit order, also enter your target price and an expiry.</li>
+<li>Review the quote: output, price impact, slippage tolerance, route and estimated gas.</li>
+<li>Approve WBTC once if this is the first time this wallet sells it on this router.</li>
+<li>Sign. A market order is sent as a transaction; a limit order is usually a signature that waits for a fill.</li>
+</ol>
+<h3>Large orders</h3>
+<p>Price impact grows with order size relative to pool depth. Splitting a large order into several smaller ones, or using a time-sliced order, can reduce impact per trade, though each market trade costs its own gas.</p></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What trading WBTC costs</h2>
+<h3>Gas</h3>
+<p>Approvals and market orders are Ethereum transactions paid in native ETH. See how <a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="nofollow noopener">gas works</a>. A limit order signature itself costs no gas, but the eventual fill is settled on-chain and its cost is shown in the order details.</p>
+<h3>Slippage and price impact</h3>
+<p>Price impact is the move your own order causes in the pool. Slippage tolerance is the extra movement you accept between quote and settlement. A tight tolerance can make a market order revert; a loose one allows a worse fill.</p>
+<h3>Pool and protocol fees</h3>
+<p>Pool, router or order-protocol fees are built into the quoted output. Compare the minimum received figure rather than only the headline rate.</p>
+<h3>Keep ETH for gas</h3>
+<p>Holding WBTC or USDC does not pay for gas. Keep some ETH in the same wallet to approve and sign.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every approval, trade and order yourself. The interface quotes and routes; it never holds your funds or keys.</p>
+<h3>Before you sign</h3>
+<ul>
+<li>Verify the WBTC contract address; fake and lookalike tokens are common.</li>
+<li>Approve only the amount you need, and revoke unused <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> allowances.</li>
+<li>Read what a limit order signature allows, including its price, size and expiry.</li>
+<li>Check price impact and slippage before confirming a market order.</li>
+<li>WBTC relies on its custodian and smart contracts, so risk is never zero.</li>
+</ul></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Trade WBTC FAQ</h2>
+<h3>What is the difference between a market order and a limit order when I trade WBTC?</h3>
+<p>A market order executes immediately at the quoted route and reverts if the price moves beyond your slippage tolerance. A limit order is signed with a target price and fills only if that price is reached before it expires.</p>
+<h3>Do limit orders for WBTC cost gas?</h3>
+<p>Many limit order protocols use a gasless signature, so placing the order costs no gas. The fill is still settled on-chain, and its gas is covered according to the protocol's rules, which the order details show.</p>
+<h3>What slippage tolerance should I set?</h3>
+<p>It is a trade-off: a tight tolerance protects the price but can make the transaction revert, while a loose one fills more often at a worse price. Check the minimum received line in the quote before signing.</p>
+<h3>Why is the price impact high on a large WBTC order?</h3>
+<p>Price impact reflects how much your order moves the pool relative to its depth. Larger orders move it more, so splitting them into smaller parts can lower the impact of each one.</p>
+<h3>Should I trade WBTC/USDC or WBTC/ETH?</h3>
+<p>WBTC/USDC prices WBTC in a dollar stablecoin, while WBTC/ETH prices it against ETH. Which fits depends on what you hold and what you want to end up with, and the quote shows the output for each.</p>
+<h3>Do I need to approve WBTC before trading?</h3>
+<p>Yes. WBTC is an ERC-20 token, so the router or order protocol needs an allowance to move it, set in a one-time approval transaction. Gas for it is paid in ETH.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 Trade WBTC</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; WBTC on Ethereum</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-(() => {
-  const amount = document.getElementById('amount');
-  const received = document.getElementById('received');
-  const fee = document.getElementById('fee');
-  const time = document.getElementById('time');
-  const error = document.getElementById('amount-error');
-  const number = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let timer;
-  function update() {
-    const value = amount.valueAsNumber;
-    const valid = amount.value.trim() !== '' && Number.isFinite(value) && amount.validity.valid;
-    amount.setAttribute('aria-invalid', String(!valid));
-    error.hidden = valid;
-    error.textContent = valid ? '' : 'Enter an amount from 1 to 1,000,000,000 with up to 2 decimal places.';
-    if (!valid) {
-      received.textContent = '—';
-      fee.textContent = '—';
-      time.textContent = '—';
-      return;
-    }
-    const amountCents = Math.round(value * 100);
-    const feeCents = 50 + Math.round(amountCents * 35 / 10000);
-    received.textContent = number.format((amountCents - feeCents) / 100) + ' units';
-    fee.textContent = number.format(feeCents / 100) + ' units';
-    time.textContent = (2 + Math.ceil(value / 10000)).toLocaleString('en-US') + ' min';
-  }
-  amount.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(update, 180);
-  });
-  amount.addEventListener('change', () => {
-    clearTimeout(timer);
-    update();
-  });
-  update();
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
 })();
 </script>
-</body>
-</html>
+</body></html>
