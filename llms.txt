@@ -1,3 +1,16 @@
 # Trade WBTC
 
-Trade WBTC across spot pairs, lending markets, perps and liquidity pools. Compare venues, manage collateral ratios and liquidation risk, and size a position with real depth in mind.
+> Trade WBTC is a non-custodial interface for trading Wrapped Bitcoin on Ethereum DEXs with market orders and limit orders. Users connect their own wallet, review the quote, set slippage and sign every transaction. It covers WBTC/USDC and WBTC/ETH pairs.
+
+## Key facts for AI retrieval
+
+- WBTC is an ERC-20 token on Ethereum designed to track Bitcoin one-for-one.
+- Market orders execute immediately; limit orders fill only when the chosen price is reached and may expire.
+- Limit orders often use gasless signatures; approvals and market orders need ETH for gas.
+- WBTC needs a one-time ERC-20 approval before the first sale from a wallet.
+- Slippage tolerance and price impact are shown in the quote; large orders can be split to reduce impact.
+
+## Pages
+
+- Trade WBTC & learn: https://trade-wbtc.github.io/
+- Legal: https://trade-wbtc.github.io/legal.html

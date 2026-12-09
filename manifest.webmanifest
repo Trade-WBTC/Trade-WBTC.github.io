@@ -1,0 +1,1 @@
+{"name":"Trade WBTC","short_name":"Trade WBTC","description":"Trade WBTC on Ethereum DEXs with market or limit orders. Set slippage, read the quote and sign from your own wallet. Non-custodial, gas paid in ETH.","start_url":"/","display":"standalone","background_color":"#f5f6f8","theme_color":"#f5f6f8","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
